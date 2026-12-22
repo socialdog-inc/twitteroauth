@@ -235,7 +235,7 @@ class TwitterOAuth extends Config
      */
     public function get(string $path, array $parameters = [])
     {
-        return $this->http('GET', self::API_HOST, $path, $parameters, false);
+        return $this->http('GET', $this->apiHost(), $path, $parameters, false);
     }
 
     /**
@@ -252,7 +252,7 @@ class TwitterOAuth extends Config
         array $parameters = [],
         bool $json = false
     ) {
-        return $this->http('POST', self::API_HOST, $path, $parameters, $json);
+        return $this->http('POST', $this->apiHost(), $path, $parameters, $json);
     }
 
     /**
@@ -265,7 +265,13 @@ class TwitterOAuth extends Config
      */
     public function delete(string $path, array $parameters = [])
     {
-        return $this->http('DELETE', self::API_HOST, $path, $parameters, false);
+        return $this->http(
+            'DELETE',
+            $this->apiHost(),
+            $path,
+            $parameters,
+            false,
+        );
     }
 
     /**
@@ -282,7 +288,7 @@ class TwitterOAuth extends Config
         array $parameters = [],
         bool $json = false
     ) {
-        return $this->http('PUT', self::API_HOST, $path, $parameters, $json);
+        return $this->http('PUT', $this->apiHost(), $path, $parameters, $json);
     }
 
     /**
@@ -689,6 +695,16 @@ class TwitterOAuth extends Config
             $json,
             $isBinaryMultipart,
         );
+    }
+
+    /**
+     * Get the REST API host for the configured API version.
+     *
+     * @return string
+     */
+    private function apiHost(): string
+    {
+        return $this->apiVersion === '2' ? self::API_V2_HOST : self::API_HOST;
     }
 
     /**
